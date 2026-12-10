@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Data caches and local databases (raw Excel/CSV downloaded via scripts/download_data.py)
+data/raw/*.xlsx
+data/raw/*.csv
+data/raw/*.zip
+data/quarantine/*.csv
+data/processed/star_schema/fact_sales_transactions.csv
+data/processed/rfm_verify.sqlite
+reports/demo/slides/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

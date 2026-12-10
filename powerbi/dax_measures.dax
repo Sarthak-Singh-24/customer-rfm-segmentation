@@ -1,0 +1,117 @@
+// =============================================================================
+// DAX Measures — Customer RFM Segmentation Model
+// Scope: Completed positive merchandise purchases (cancelled 'C' lines and
+//        non-merchandise StockCodes are quarantined prior to star-schema load).
+// Formatting standards:
+//   Currency measures -> £#,##0.00 (or £#,##0 on executive KPI cards)
+//   Percentage measures -> 0.0%
+//   Counts -> #,##0
+// =============================================================================
+
+// --- 1. Transactional Sales Measures (Filtered by Date, Product, Customer, Country) ---
+// Unfiltered totals: 18,402 orders | 4,334 active customers | £8,737,227.64
+Total Purchase Revenue =
+// Format: £#,##0.00
+COALESCE(SUM(FACT_SALES_TRANSACTIONS[line_amount]), 0)
+
+Completed Orders =
+// Format: #,##0
+COALESCE(DISTINCTCOUNT(FACT_SALES_TRANSACTIONS[invoice_no]), 0)
+
+Active Transacting Customers =
+// Format: #,##0
+COALESCE(DISTINCTCOUNT(FACT_SALES_TRANSACTIONS[customer_sk]), 0)
+
+Units Sold =
+// Format: #,##0
+COALESCE(SUM(FACT_SALES_TRANSACTIONS[quantity]), 0)
+
+Avg Order Value =
+// Format: £#,##0.00
+DIVIDE([Total Purchase Revenue], [Completed Orders], 0)
+
+// Bridges DIM_RFM_SEGMENT -> FACT_SALES_TRANSACTIONS without bidirectional relationships
+Segment Transactional Revenue =
+// Format: £#,##0.00
+CALCULATE(
+    [Total Purchase Revenue],
+    TREATAS(VALUES(FACT_CUSTOMER_RFM[customer_sk]), FACT_SALES_TRANSACTIONS[customer_sk])
+)
+
+Segment Transactional Orders =
+// Format: #,##0
+CALCULATE(
+    [Completed Orders],
+    TREATAS(VALUES(FACT_CUSTOMER_RFM[customer_sk]), FACT_SALES_TRANSACTIONS[customer_sk])
+)
+
+// --- 2. Static Snapshot RFM Measures (Zero-Safe for Empty Segments) ---
+// Unfiltered totals: 4,334 customers | £8,737,227.64 completed positive purchase revenue
+RFM Customer Count =
+// Format: #,##0
+COALESCE(DISTINCTCOUNT(FACT_CUSTOMER_RFM[customer_id]), 0)
+
+RFM Total Revenue =
+// Format: £#,##0.00 (Note: net_monetary holds completed positive purchase revenue)
+COALESCE(SUM(FACT_CUSTOMER_RFM[net_monetary]), 0)
+
+RFM Total Orders =
+// Format: #,##0 (uses DISTINCTCOUNT via Completed Orders bridged with TREATAS)
+CALCULATE(
+    [Completed Orders],
+    TREATAS(VALUES(FACT_CUSTOMER_RFM[customer_sk]), FACT_SALES_TRANSACTIONS[customer_sk])
+)
+
+Segment Customer Share % =
+// Format: 0.0%
+VAR AllCust =
+    CALCULATE([RFM Customer Count], REMOVEFILTERS(DIM_RFM_SEGMENT))
+RETURN
+DIVIDE([RFM Customer Count], AllCust, 0)
+
+Segment Revenue Share % =
+// Format: 0.0%
+VAR AllRev =
+    CALCULATE([RFM Total Revenue], REMOVEFILTERS(DIM_RFM_SEGMENT))
+RETURN
+DIVIDE([RFM Total Revenue], AllRev, 0)
+
+Avg Recency Days =
+// Format: #,##0.0
+AVERAGE(FACT_CUSTOMER_RFM[recency_days])
+
+Avg Frequency Orders =
+// Format: #,##0.00
+AVERAGE(FACT_CUSTOMER_RFM[frequency_orders])
+
+Avg Customer Spend =
+// Format: £#,##0.00
+AVERAGE(FACT_CUSTOMER_RFM[net_monetary])
+
+Single-Order Customers =
+// Format: #,##0
+COALESCE(
+    CALCULATE(
+        DISTINCTCOUNT(FACT_CUSTOMER_RFM[customer_id]),
+        FACT_CUSTOMER_RFM[is_single_order] = 1
+    ),
+    0
+)
+
+Single-Order Share % =
+// Format: 0.0%
+DIVIDE([Single-Order Customers], [RFM Customer Count], 0)
+
+Repeat Customers =
+// Format: #,##0
+COALESCE(
+    CALCULATE(
+        DISTINCTCOUNT(FACT_CUSTOMER_RFM[customer_id]),
+        FACT_CUSTOMER_RFM[is_single_order] = 0
+    ),
+    0
+)
+
+// --- 3. Dynamic Segment Color Mapping ---
+Segment Hex Color =
+SELECTEDVALUE(DIM_RFM_SEGMENT[color_hex], "#64748B")

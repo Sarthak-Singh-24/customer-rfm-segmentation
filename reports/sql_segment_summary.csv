@@ -1,0 +1,7 @@
+segment_code,segment_name,segment_priority,customer_count,total_orders,gross_revenue,refund_amount,net_revenue,avg_recency_days,avg_frequency,avg_monetary,single_order_customers,refund_customers,customer_share_pct,revenue_share_pct,return_rate_pct
+CHAMPIONS,Champions,1,941,10469,5648287.04,0.0,5648287.04,13.01,11.13,6002.43,0,0,21.71,64.65,0.0
+LOYAL,Loyal Customers,2,773,3197,1398858.31,0.0,1398858.31,35.74,4.14,1809.65,0,0,17.84,16.01,0.0
+POTENTIAL_LOYALIST,Potential Loyalists,3,423,623,168246.71,0.0,168246.71,17.79,1.47,397.75,235,0,9.76,1.93,0.0
+AT_RISK,At Risk,4,464,1749,746729.18,0.0,746729.18,140.5,3.77,1609.33,0,0,10.71,8.55,0.0
+NEEDS_ATTENTION,Needs Attention,5,463,712,200574.6,0.0,200574.6,49.78,1.54,433.21,296,0,10.68,2.3,0.0
+HIBERNATING,Hibernating,6,1270,1652,574531.8,0.0,574531.8,211.35,1.3,452.39,974,0,29.3,6.58,0.0

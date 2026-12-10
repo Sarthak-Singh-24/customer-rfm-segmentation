@@ -1,0 +1,75 @@
+erDiagram
+    DIM_CUSTOMER ||--o{ FACT_SALES_TRANSACTIONS : places
+    DIM_PRODUCT  ||--o{ FACT_SALES_TRANSACTIONS : contains
+    DIM_DATE     ||--o{ FACT_SALES_TRANSACTIONS : occurs_on
+    DIM_COUNTRY  ||--o{ FACT_SALES_TRANSACTIONS : ships_to
+    DIM_COUNTRY  ||--o{ DIM_CUSTOMER : primary_market
+    DIM_CUSTOMER ||--o{ FACT_CUSTOMER_RFM : scored_in
+    DIM_RFM_SEGMENT ||--o{ FACT_CUSTOMER_RFM : classifies
+
+    FACT_SALES_TRANSACTIONS {
+        bigint transaction_sk PK
+        varchar invoice_no
+        bigint customer_sk FK
+        bigint product_sk FK
+        int date_sk FK
+        bigint country_sk FK
+        tinyint is_cancellation
+        int quantity
+        decimal unit_price
+        decimal line_amount
+        timestamp invoice_timestamp
+    }
+    DIM_CUSTOMER {
+        bigint customer_sk PK
+        bigint customer_id UK
+        bigint primary_country_sk FK
+        varchar primary_country_name
+        timestamp first_order_date
+        timestamp last_order_date
+        int total_orders
+        int refund_orders
+    }
+    DIM_PRODUCT {
+        bigint product_sk PK
+        varchar stock_code UK
+        varchar product_description
+    }
+    DIM_DATE {
+        int date_sk PK
+        date full_date UK
+        int year_num
+        int quarter_num
+        int month_num
+        varchar month_name
+        char year_month
+        tinyint is_weekend
+    }
+    DIM_COUNTRY {
+        bigint country_sk PK
+        varchar country_name UK
+        varchar region_group
+    }
+    FACT_CUSTOMER_RFM {
+        date snapshot_date PK
+        bigint customer_sk PK
+        bigint customer_id
+        int recency_days
+        int frequency_orders
+        int refund_orders
+        decimal gross_revenue
+        decimal refund_amount
+        decimal net_monetary
+        tinyint r_score
+        tinyint f_score
+        tinyint m_score
+        char rfm_code
+        varchar segment_code FK
+    }
+    DIM_RFM_SEGMENT {
+        varchar segment_code PK
+        varchar segment_name
+        int segment_priority
+        varchar strategy_action
+        varchar target_channel
+    }

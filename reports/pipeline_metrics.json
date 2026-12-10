@@ -1,0 +1,192 @@
+{
+  "data_quality": {
+    "raw_rows": 541909,
+    "raw_gross_amount": 10666684.54,
+    "raw_negative_amount": -918936.61,
+    "clean_rows": 391153,
+    "quarantined_rows": 150756,
+    "retention_rate_pct": 72.18,
+    "unique_customers": 4334,
+    "unique_positive_invoices": 18402,
+    "unique_cancellation_invoices": 0,
+    "cancellation_line_count": 0,
+    "unique_products": 3660,
+    "unique_countries": 37,
+    "min_invoice_timestamp": "2010-12-01T08:26:00",
+    "max_invoice_timestamp": "2011-12-09T12:50:00",
+    "clean_gross_revenue": 8737227.64,
+    "clean_refund_amount": 0.0,
+    "clean_net_revenue": 8737227.64,
+    "funnel": [
+      {
+        "step": "1_missing_customer_id",
+        "removed_rows": 135080,
+        "remaining_rows": 406829,
+        "removed_amount": 1447682.12
+      },
+      {
+        "step": "2_exact_duplicates",
+        "removed_rows": 5225,
+        "remaining_rows": 401604,
+        "removed_amount": 21546.39
+      },
+      {
+        "step": "3_cancelled_or_non_positive_qty",
+        "removed_rows": 8872,
+        "remaining_rows": 392732,
+        "removed_amount": -608689.47
+      },
+      {
+        "step": "4_non_positive_unit_price",
+        "removed_rows": 40,
+        "remaining_rows": 392692,
+        "removed_amount": 0.0
+      },
+      {
+        "step": "5_non_merchandise_codes",
+        "removed_rows": 1539,
+        "remaining_rows": 391153,
+        "removed_amount": 149981.25
+      }
+    ]
+  },
+  "ntile_tie_diagnostics": {
+    "single_order_customer_count": 1505,
+    "single_order_f_scores_assigned": [
+      1,
+      2
+    ],
+    "two_order_customer_count": 831,
+    "two_order_f_scores_assigned": [
+      2,
+      3
+    ],
+    "recency_values_spanning_bins": 4,
+    "frequency_values_spanning_bins": 4,
+    "monetary_values_spanning_bins": 0
+  },
+  "sql_parity": {
+    "customers_checked": 4334,
+    "exact_score_segment_mismatches": 0,
+    "max_net_monetary_diff": 0.0,
+    "max_gross_revenue_diff": 0.0,
+    "max_refund_amount_diff": 0.0,
+    "populated_segments_in_sql_view": 6,
+    "total_segments_in_sql_view": 6,
+    "countries_with_empty_segments": 31
+  },
+  "audit_20_customers": {
+    "total_selected": 20,
+    "exact_matches": 20
+  },
+  "segment_summary": [
+    {
+      "segment_code": "CHAMPIONS",
+      "segment_name": "Champions",
+      "segment_priority": 1,
+      "customer_count": 941,
+      "total_orders": 10469,
+      "gross_revenue": 5648287.04,
+      "refund_amount": 0.0,
+      "net_revenue": 5648287.04,
+      "avg_recency_days": 13.01,
+      "avg_frequency": 11.13,
+      "avg_monetary": 6002.43,
+      "single_order_customers": 0,
+      "refund_customers": 0,
+      "customer_share_pct": 21.71,
+      "revenue_share_pct": 64.65,
+      "return_rate_pct": 0.0
+    },
+    {
+      "segment_code": "LOYAL",
+      "segment_name": "Loyal Customers",
+      "segment_priority": 2,
+      "customer_count": 773,
+      "total_orders": 3197,
+      "gross_revenue": 1398858.31,
+      "refund_amount": 0.0,
+      "net_revenue": 1398858.31,
+      "avg_recency_days": 35.74,
+      "avg_frequency": 4.14,
+      "avg_monetary": 1809.65,
+      "single_order_customers": 0,
+      "refund_customers": 0,
+      "customer_share_pct": 17.84,
+      "revenue_share_pct": 16.01,
+      "return_rate_pct": 0.0
+    },
+    {
+      "segment_code": "POTENTIAL_LOYALIST",
+      "segment_name": "Potential Loyalists",
+      "segment_priority": 3,
+      "customer_count": 423,
+      "total_orders": 623,
+      "gross_revenue": 168246.71,
+      "refund_amount": 0.0,
+      "net_revenue": 168246.71,
+      "avg_recency_days": 17.79,
+      "avg_frequency": 1.47,
+      "avg_monetary": 397.75,
+      "single_order_customers": 235,
+      "refund_customers": 0,
+      "customer_share_pct": 9.76,
+      "revenue_share_pct": 1.93,
+      "return_rate_pct": 0.0
+    },
+    {
+      "segment_code": "AT_RISK",
+      "segment_name": "At Risk",
+      "segment_priority": 4,
+      "customer_count": 464,
+      "total_orders": 1749,
+      "gross_revenue": 746729.18,
+      "refund_amount": 0.0,
+      "net_revenue": 746729.18,
+      "avg_recency_days": 140.5,
+      "avg_frequency": 3.77,
+      "avg_monetary": 1609.33,
+      "single_order_customers": 0,
+      "refund_customers": 0,
+      "customer_share_pct": 10.71,
+      "revenue_share_pct": 8.55,
+      "return_rate_pct": 0.0
+    },
+    {
+      "segment_code": "NEEDS_ATTENTION",
+      "segment_name": "Needs Attention",
+      "segment_priority": 5,
+      "customer_count": 463,
+      "total_orders": 712,
+      "gross_revenue": 200574.6,
+      "refund_amount": 0.0,
+      "net_revenue": 200574.6,
+      "avg_recency_days": 49.78,
+      "avg_frequency": 1.54,
+      "avg_monetary": 433.21,
+      "single_order_customers": 296,
+      "refund_customers": 0,
+      "customer_share_pct": 10.68,
+      "revenue_share_pct": 2.3,
+      "return_rate_pct": 0.0
+    },
+    {
+      "segment_code": "HIBERNATING",
+      "segment_name": "Hibernating",
+      "segment_priority": 6,
+      "customer_count": 1270,
+      "total_orders": 1652,
+      "gross_revenue": 574531.8,
+      "refund_amount": 0.0,
+      "net_revenue": 574531.8,
+      "avg_recency_days": 211.35,
+      "avg_frequency": 1.3,
+      "avg_monetary": 452.39,
+      "single_order_customers": 974,
+      "refund_customers": 0,
+      "customer_share_pct": 29.3,
+      "revenue_share_pct": 6.58,
+      "return_rate_pct": 0.0
+    }
+  ]
+}

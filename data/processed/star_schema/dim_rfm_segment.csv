@@ -1,0 +1,7 @@
+segment_code,segment_name,segment_priority,strategy_action,target_channel,color_hex
+CHAMPIONS,Champions,1,"VIP early access, loyalty perks, referral incentives, protect retention",Account Manager / VIP Email,#0F766E
+LOYAL,Loyal Customers,2,"Tiered rewards, cross-sell complementary SKUs, annual bundle offers",Email + Loyalty Portal,#1D4ED8
+POTENTIAL_LOYALIST,Potential Loyalists,3,"Second-order conversion drip, onboarding discount, category recommendations",Lifecycle Email / SMS,#0284C7
+AT_RISK,At Risk,4,"Urgent win-back campaign, personalized incentive, return-friction survey",Direct Win-Back Email,#D97706
+NEEDS_ATTENTION,Needs Attention,5,"Time-bound cart/basket nudge, seasonal catalog reminder",Automated Email,#6366F1
+HIBERNATING,Hibernating,6,Low-cost seasonal reactivation blast; suppress if unengaged after 2 touches,Batch Suppression / Retargeting,#64748B
