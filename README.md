@@ -2,6 +2,8 @@
 
 End-to-end retail customer analytics pipeline built with **Python**, **Oracle SQL**, and **Power BI**. Segments **4,334 online retail customers** across **391,153 completed purchase line items** (`18,402` distinct orders; `GBP 8,737,227.64` purchase revenue) from **541,909 raw transactions** (UCI Online Retail, `2010-12-01` to `2011-12-09`), with deterministic `NTILE(5)` scoring parity across Python, Oracle SQL, and SQLite and a formula-driven 20-customer manual audit.
 
+https://github.com/user-attachments/assets/9319591c-54a9-470c-80a2-f185954fcc6b
+
 ---
 
 ## Business Problem & Objectives
